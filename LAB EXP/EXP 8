@@ -1,0 +1,15 @@
+# Strike rates
+x <- c(100, 70, 60, 90, 90)
+
+# (a) Z-score using standard deviation
+z1 <- (x - mean(x)) / sd(x)
+print(z1)
+
+# (b) Z-score using Mean Absolute Deviation
+MAD <- mean(abs(x - mean(x)))
+z2 <- (x - mean(x)) / MAD
+print(z2)
+
+# (c) Age normalization using Z-score
+age <- (35 - 46.44) / 12.94
+print(age)
