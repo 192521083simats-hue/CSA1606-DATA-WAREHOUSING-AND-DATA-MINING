@@ -1,0 +1,20 @@
+# Given data
+x <- c(-986, 217, -45, 756, 305, 99, 1200)
+
+# Decimal scaling normalization
+j <- ceiling(log10(max(abs(x))) + 1)
+scaled <- x / (10^j)
+
+# Display data frame
+result <- data.frame(
+  Original = x,
+  Scaled = scaled
+)
+print(result)
+
+# Age decimal scaling
+age <- 35
+age_scaled <- age / (10^j)
+
+cat("Original Age:", age, "\n")
+cat("Scaled Age:", age_scaled)
