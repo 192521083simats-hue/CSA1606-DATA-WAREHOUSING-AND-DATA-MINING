@@ -1,0 +1,16 @@
+# Min-Max Normalization Function
+minmax <- function(x, min, max) {
+  return((x - min) / (max - min))
+}
+
+# (1) Normalize given data
+data <- c(200, 300, 400, 600, 1000)
+print(minmax(data, 200, 1000))
+
+# (2) Normalize age = 35
+age <- minmax(35, 23, 61)
+print(age)
+
+# (3) Normalize feature value = 80000
+feature <- minmax(80000, 50000, 100000)
+print(feature)
