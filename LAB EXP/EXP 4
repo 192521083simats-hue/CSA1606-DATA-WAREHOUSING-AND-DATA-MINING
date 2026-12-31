@@ -1,0 +1,17 @@
+# Given data
+AvgSpeed <- c(60,65,70,55,80,75,68,72,58)
+TotalTime <- c(5.0,4.6,4.3,5.5,3.8,4.0,4.4,4.2,5.2)
+
+# AvgSpeed calculations
+sd(AvgSpeed)
+var(AvgSpeed)
+cv1 <- (sd(AvgSpeed)/mean(AvgSpeed))*100
+
+# TotalTime calculations
+sd(TotalTime)
+var(TotalTime)
+cv2 <- (sd(TotalTime)/mean(TotalTime))*100
+
+# Display CV
+print(cv1)
+print(cv2)
