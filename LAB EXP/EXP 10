@@ -1,0 +1,40 @@
+
+# Noisy price data
+x <- c(11,13,13,15,15,16,19,20,
+       20,20,21,21,22,23,24,30,
+       40,45,45,45,71,72,73,75)
+
+# Divide into equal-depth bins
+bins <- split(x, ceiling(seq_along(x)/4))
+
+# Smoothing by bin means
+mean_smooth <- lapply(bins, function(b) {
+  rep(mean(b), length(b))
+})
+
+# Smoothing by bin medians
+median_smooth <- lapply(bins, function(b) {
+  rep(median(b), length(b))
+})
+
+# Smoothing by bin boundaries
+boundary_smooth <- lapply(bins, function(b) {
+  low <- min(b)
+  high <- max(b)
+  sapply(b, function(v) {
+    if (abs(v-low) <= abs(v-high)) low else high
+  })
+})
+
+# Display results
+cat("Original Bins:\n")
+print(bins)
+
+cat("\nSmoothing by Bin Means:\n")
+print(unlist(mean_smooth))
+
+cat("\nSmoothing by Bin Medians:\n")
+print(unlist(median_smooth))
+
+cat("\nSmoothing by Bin Boundaries:\n")
+print(unlist(boundary_smooth))
